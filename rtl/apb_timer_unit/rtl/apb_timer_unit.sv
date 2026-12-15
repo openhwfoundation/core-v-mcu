@@ -169,7 +169,7 @@ module apb_timer_unit
 	     if ( ( s_cfg_lo_reg[`MODE_64_BIT] == 1'b0 ) && ( s_cfg_hi[`ONE_SHOT_BIT] == 1'b1 ) && ( s_target_reached_hi == 1'b1 ) ) // ONE SHOT FEATURE: DISABLES TIMER ONCE THE TARGET IS REACHED IN 32 BIT MODE
 	       s_cfg_hi[`ENABLE_BIT] = 0;
 	   	else begin
-	   		if ( ( s_cfg_lo[`ONE_SHOT_BIT] == 1'b1 ) && ( s_target_reached_lo == 1'b1 ) && ( s_target_reached_hi == 1'b1 ) )
+	   		if ( ( s_cfg_lo_reg[`MODE_64_BIT] == 1'b1 ) && ( s_cfg_lo[`ONE_SHOT_BIT] == 1'b1 ) && ( s_target_reached_lo == 1'b1 ) && ( s_target_reached_hi == 1'b1 ) )
 	   	   		s_cfg_hi[`ENABLE_BIT] = 0;
 	   	end
 	  end

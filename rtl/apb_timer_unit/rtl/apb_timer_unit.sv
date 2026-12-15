@@ -378,13 +378,13 @@ module apb_timer_unit
 	    else if ( s_cfg_lo_reg[`PRESCALER_EN_BIT] == 1'b0 && s_cfg_lo_reg[`REF_CLK_EN_BIT] == 1'b1 ) // prescaler disabled, ref clock enabled
 		begin
 		   s_enable_count_lo = s_ref_clk_edge & ~stoptimer_i;
-		   s_enable_count_hi = s_ref_clk_edge_del & ( s_timer_val_lo == 32'hFFFFFFFF ) & ~stoptimer_i;
+		   s_enable_count_hi = s_ref_clk_edge & ( s_timer_val_lo == 32'hFFFFFFFF ) & ~stoptimer_i;
 		end
        	else if ( s_cfg_lo_reg[`PRESCALER_EN_BIT] == 1'b1 && s_cfg_lo_reg[`REF_CLK_EN_BIT] == 1'b1 ) // prescaler enabled, ref clock enabled
 		begin
 		    s_enable_count_prescaler_lo = s_ref_clk_edge & ~stoptimer_i;
 			s_enable_count_lo           = s_target_reached_prescaler_lo & ~stoptimer_i;
-   		    s_enable_count_hi = s_target_reached_prescaler_lo & s_ref_clk_edge_del & ( s_timer_val_lo == 32'hFFFFFFFF ) & ~stoptimer_i;
+   		    s_enable_count_hi = s_target_reached_prescaler_lo & ( s_timer_val_lo == 32'hFFFFFFFF ) & ~stoptimer_i;
 		end
 		else  // prescaler enabled, ref clock disabled
 		begin

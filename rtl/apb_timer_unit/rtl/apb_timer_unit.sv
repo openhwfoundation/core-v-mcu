@@ -68,7 +68,7 @@ module apb_timer_unit
    logic 			      s_write_counter_lo, s_write_counter_hi;
    logic 			      s_start_timer_lo,s_start_timer_hi,s_reset_timer_lo,s_reset_timer_hi;
    
-   logic 			      s_ref_clk0, s_ref_clk1, s_ref_clk2, s_ref_clk3, s_ref_clk_edge, s_ref_clk_edge_del;
+   logic 			      s_ref_clk0, s_ref_clk1, s_ref_clk2, s_ref_clk_edge;
    
    logic [31:0] 		      s_counter_val_lo, s_counter_val_hi;
    
@@ -430,19 +430,16 @@ module apb_timer_unit
 	     s_ref_clk0    <= 1'b0;
 	     s_ref_clk1    <= 1'b0;
 	     s_ref_clk2    <= 1'b0;
-	     s_ref_clk3    <= 1'b0;
           end
         else
           begin
 	     s_ref_clk0    <= ref_clk_i;
 	     s_ref_clk1    <= s_ref_clk0;
 	     s_ref_clk2    <= s_ref_clk1;
-	     s_ref_clk3    <= s_ref_clk2;
           end
      end
    
    assign s_ref_clk_edge = ( ( s_ref_clk1 == 1'b1 ) & ( s_ref_clk2 == 1'b0 ) ) ? ~stoptimer_i : 1'b0;
-   assign s_ref_clk_edge_del = ( ( s_ref_clk2 == 1'b1 ) & ( s_ref_clk3 == 1'b0 ) ) ? ~stoptimer_i: 1'b0;
    
    //**********************************************************
    //*************** COUNTERS *********************************

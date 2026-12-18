@@ -392,6 +392,9 @@ module apb_timer_unit
 		    s_enable_count_lo           = s_target_reached_prescaler_lo & ~stoptimer_i;
 		    s_enable_count_hi = s_target_reached_prescaler_lo & ( s_timer_val_lo == 32'hFFFFFFFF ) & ~stoptimer_i;
 		end
+		    // a write or a reset of the low counter is not an overflow of it
+		    if ( s_write_counter_lo | s_reset_count_lo )
+		      s_enable_count_hi = 1'b0;
 	  end	
      end
    

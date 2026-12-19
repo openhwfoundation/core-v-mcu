@@ -56,7 +56,7 @@ module up_down_counter #(
 	assign counter_evt_o = ctrl_active_i & r_event;
 	assign counter_end_o = ctrl_active_i & r_event & s_is_update;
 
-	assign s_is_update = r_sawtooth ? (r_counter == r_end) : (r_direction && (r_counter == r_start-1));
+	assign s_is_update = r_sawtooth ? (r_counter == r_end) : ((r_counter == r_start+1) && (r_direction || (r_counter == r_end)));
 	
 	always_ff @(posedge clk_i or negedge rstn_i) begin : proc_r_event
 		if(~rstn_i) begin
@@ -79,7 +79,7 @@ module up_down_counter #(
 				s_pending_update = 0;
 				s_do_update      = 1;
 			end
-			else if(s_is_update)
+			else if(s_is_update && counter_event_i && ctrl_active_i)
 			begin
 				s_pending_update = 0;
 				s_do_update      = counter_event_i;
@@ -115,7 +115,7 @@ module up_down_counter #(
 		begin
 			if (!r_direction && (r_counter == r_end))
 			begin
-				if (r_sawtooth)
+				if (r_sawtooth || (r_start == r_end))
 				begin
 					s_counter   = r_start;
 					s_direction = 1'b0;

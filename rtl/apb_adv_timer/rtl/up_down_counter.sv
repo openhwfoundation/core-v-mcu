@@ -72,7 +72,12 @@ module up_down_counter #(
 	always_comb begin : proc_s_do_update
 		s_pending_update = r_pending_update;
 		s_do_update      = 0;
-		if (ctrl_update_i || r_pending_update)
+		if(ctrl_rst_i)
+		begin
+				s_pending_update = 0;
+				s_do_update      = 1;
+		end
+		else if (ctrl_update_i || r_pending_update)
 		begin
 			if(ctrl_update_i && !ctrl_active_i)
 			begin
@@ -89,11 +94,6 @@ module up_down_counter #(
 				s_pending_update = 1;
 				s_do_update      = 0;
 			end
-		end
-		else if(ctrl_rst_i)
-		begin
-				s_pending_update = 0;
-				s_do_update      = 1;
 		end
 	end
 

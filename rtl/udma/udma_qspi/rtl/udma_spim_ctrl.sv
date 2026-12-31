@@ -252,7 +252,7 @@ module udma_spim_ctrl
     io_generic_fifo
     #(
         .DATA_WIDTH(33),
-        .BUFFER_DEPTH(REPLAY_BUFFER_DEPTH)
+        .BUFFER_DEPTH(REPLAY_BUFFER_DEPTH + 1)
     ) i_reply_buffer (
         .clk_i     ( clk_i ),
         .rstn_i    ( rstn_i ),

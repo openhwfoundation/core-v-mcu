@@ -419,7 +419,7 @@ In QPI mode, if LSB is set to 0, then spi_sdo0_o will reflect msb bit else it re
 - SPI_CMD_RPT
 
    This command allows the user to execute a sequence of commands repeatedly for RPT_CNT iterations. The sequence begins with SPI_CMD_RPT and ends with SPI_CMD_RPT_END.
-   All commands received between SPI_CMD_RPT and SPI_CMD_RPT_END are executed RPT_CNT times. The current QSPI implementation supports a maximum of six commands within a repeatable sequence. These commands are stored in an internal FIFO of depth six.
+   All commands received between SPI_CMD_RPT and SPI_CMD_RPT_END are executed RPT_CNT times. The current QSPI implementation supports a maximum of six commands within a repeatable sequence. These commands are stored in an internal FIFO of depth seven, one more than the maximum supported number of commands. The spare entry allows a command to be written back while it is being read out, even when the sequence has six commands.
    During execution, the uDMA QSPI reads the FIFO for RPT_CNT iterations and performs the corresponding operations. At each new SPI_CMD_RPT, the FIFO is cleared before storing the next command sequence to be repeated.
 
 +----------------------+--------+------------------------------------------------------------------------+
